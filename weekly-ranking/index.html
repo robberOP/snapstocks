@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Weekly Ranking — SnapStocks</title>
+<meta name="description" content="Weekly top-5 micro and small cap ranking, movers and history." />
+<link rel="stylesheet" href="/assets/css/tokens.css" />
+<link rel="stylesheet" href="/assets/css/base.css" />
+<link rel="stylesheet" href="/assets/css/layout.css" />
+<link rel="stylesheet" href="/assets/css/components.css" />
+<meta name="robots" content="noindex,nofollow" />
+<style>
+  .wr-status{border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 16px;margin-bottom:var(--space-4);display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--surface)}
+  .wr-top5{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--space-3);margin-bottom:var(--space-4)}
+  .wr-card{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--brand-500);border-radius:var(--radius-lg);padding:12px 14px;box-shadow:var(--shadow-sm)}
+  .wr-card .rk{font-size:.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+  .wr-card .tk{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+  .wr-card .nm{font-size:.78rem;color:var(--text-muted);min-height:2.4em}
+  .wr-card .px{font-size:.95rem;font-weight:700;margin-top:6px}
+  .wr-changes{margin:0 0 var(--space-4);font-size:.9rem}
+  .wr-changes b{font-weight:700}
+  tr.top5 td{background:var(--brand-50)}
+  tr.top5 td:first-child{box-shadow:inset 3px 0 0 var(--brand-500)}
+  .tag{display:inline-block;font-size:.66rem;font-weight:700;padding:1px 6px;border-radius:99px;border:1px solid var(--status-warning);color:var(--status-warning);margin-left:6px}
+  .wr-note{font-size:.84rem;color:var(--text-muted);max-width:75ch}
+  .wr-sec{margin-top:var(--space-6)}
+  #history td,#history th,.wr-sec th{text-align:left}
+  .num{font-variant-numeric:tabular-nums;text-align:right}
+  #top20 th:nth-child(2),#top20 td:nth-child(2),#top20 th:nth-child(3),#top20 td:nth-child(3){text-align:left}
+  #top20 th:nth-child(5),#top20 td:nth-child(5),#top20 th:nth-child(6),#top20 td:nth-child(6){text-align:center}
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+  <header class="topnav">
+    <div class="container">
+      <a href="/" class="brand-mark">
+        <span class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 8-10"/><path d="M15 5h6v6"/></svg></span>
+        <span class="wordmark">Snap<b>Stocks</b></span>
+      </a>
+      <nav class="nav-primary" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/macro-analysis/index.html">Macro Analysis <span class="soon-dot" title="Coming soon"></span></a>
+        <a href="/sector-analysis/index.html">Sector Analysis</a>
+        <a href="/stock-analysis/index.html">Stock Analysis</a>
+      </nav>
+      <div class="nav-actions">
+        <label class="nav-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search ticker or sector…" autocomplete="off" data-stock-search />
+          <kbd>/</kbd>
+        </label>
+        <button class="nav-toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-drawer" data-nav-drawer aria-label="Mobile">
+      <a href="/">Home</a>
+      <a href="/macro-analysis/index.html">Macro Analysis <span class="badge-soon">Soon</span></a>
+      <a href="/sector-analysis/index.html">Sector Analysis</a>
+      <div class="drawer-sub">
+        <a href="/sector-analysis/momentum-chart.html">— Momentum Chart</a>
+        <a href="/sector-analysis/momentum-table.html">— Momentum Table</a>
+        <a href="/sector-analysis/rotation.html">— Rotation Graphs</a>
+      </div>
+      <a href="/stock-analysis/index.html">Stock Analysis</a>
+    </nav>
+  </header>
+
+  <div class="content">
+    <div class="page-header">
+      <div class="container">
+        <nav class="breadcrumbs"><a href="/">Home</a><span class="sep">/</span><span class="current">Weekly Ranking</span></nav>
+        <div class="page-header-row">
+          <div>
+            <span class="eyebrow"><svg class="spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/></svg>Strategy</span>
+            <h1>Weekly Ranking — Top 5</h1>
+            <p class="dek">A rules-based score ranks every Microcap 250 and Smallcap 250 stock each day. The strategy holds the top 5 and reviews the list every Tuesday at the open.</p>
+          </div>
+          <div class="as-of">Ranking as of close<br/><b id="as-of-date">Loading…</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-body container">
+      <div id="status" class="wr-status"></div>
+
+      <div class="controls">
+        <div class="seg" id="uni-toggle" role="group" aria-label="Universe">
+          <button type="button" data-u="smallcap" aria-pressed="true">Smallcap 250</button>
+          <button type="button" data-u="microcap" aria-pressed="false">Microcap 250</button>
+        </div>
+        <span class="spacer"></span>
+        <span class="hint" id="counts"></span>
+      </div>
+
+      <h2>This week's top 5</h2>
+      <div class="wr-top5" id="top5"></div>
+      <p class="wr-changes" id="changes"></p>
+
+      <h2>Top 20 and movement</h2>
+      <div class="table-shell"><div class="table-scroll">
+        <table class="data" id="top20">
+          <thead><tr>
+            <th>#</th><th>Stock</th><th>Industry</th><th class="num">Score</th><th>vs yesterday</th><th>vs last week</th>
+            <th class="num">Price</th><th class="num">1D</th><th class="num">1W</th><th class="num">1M</th><th class="num">Days in top 5</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+          <caption>Highlighted rows are the top 5. Movement = places gained (▲) or lost (▼) in the ranking. Score is a z-score composite within the list (higher is better). BE = trade-to-trade series (delivery only, tighter circuits).</caption>
+        </table>
+      </div></div>
+
+      <div class="wr-sec">
+        <h2>Weekly top-5 history</h2>
+        <div class="table-shell"><div class="table-scroll">
+          <table class="data"><thead><tr><th>Monday</th><th>Top 5</th><th>Entered</th><th>Exited</th></tr></thead><tbody id="history"></tbody></table>
+        </div></div>
+      </div>
+
+      <div class="wr-sec">
+        <h2>How it works</h2>
+        <p class="wr-note">Each stock is scored on price trend, return quality (smooth, consistent gains) and quiet volume, ranked within its own list. Only stocks above a liquidity floor are ranked (₹2 cr/day microcap, ₹5 cr/day smallcap). The strategy holds the top 5, buys a stock only when it enters the top 5 and sells it when it leaves. Rankings are computed on the Monday close and traded at the Tuesday open.</p>
+        <div id="backtest"></div>
+        <p class="wr-note"><b>Not investment advice.</b> Back-tests use today's index members for past dates (survivorship bias), cover about three market years, and rely on a few big winners. Expect drawdowns of 20–40%. The edge was found in micro and small caps only; it did not hold in mid or large caps. Slippage, circuit limits and taxes are not modelled. Past results do not guarantee future returns.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="cols">
+        <div><h5>Analysis</h5><ul><li><a href="/macro-analysis/index.html">Macro Analysis</a></li><li><a href="/sector-analysis/index.html">Sector Analysis</a></li><li><a href="/stock-analysis/index.html">Stock Analysis</a></li></ul></div>
+        <div><h5>Sector Analysis</h5><ul><li><a href="/sector-analysis/momentum-chart.html">Momentum Chart</a></li><li><a href="/sector-analysis/momentum-table.html">Momentum Table</a></li><li><a href="/sector-analysis/rotation.html">Rotation Graphs</a></li></ul></div>
+        <div><h5>Stock Analysis</h5><ul><li><a href="/stock-analysis/fundamentals/template.html">Fundamentals View</a></li><li><a href="/stock-analysis/deep-dive/zaggle.html">Deep-Dive Reports</a></li></ul></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="/assets/js/nav.js"></script>
+<script src="/assets/js/theme.js"></script>
+<script src="/assets/js/stock-search.js"></script>
+<script src="/assets/js/weekly-ranking.js"></script>
+</body>
+</html>
